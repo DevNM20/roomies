@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: roomies-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/roomies
+    username: ${DB_USERNAME:roomies}
+    password: ${DB_PASSWORD:roomies}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+  # ─── OAuth2 Configuration ─────────────────────────────
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope: email, profile
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:myRoomiesSecretKeyThatIsAtLeast256BitsLongForHS256Algorithm2025}
+    expiration-ms: 86400000  # 24 hours
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
